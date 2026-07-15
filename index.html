@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cafebyria - Cafe Ordering</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f5f2;
+}
+
+header {
+    background: #4b2e2e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 18px;
+    color: #f3e5d8;
+}
+
+.container {
+    display: flex;
+}
+
+.menu {
+    width: 65%;
+    padding: 20px;
+}
+
+.cart {
+    width: 35%;
+    background: #fff;
+    padding: 20px;
+    border-left: 3px solid #4b2e2e;
+}
+
+.category {
+    margin-bottom: 20px;
+}
+
+.category h2 {
+    color: #4b2e2e;
+    border-bottom: 2px solid #c7a17a;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.item button {
+    background: #c7a17a;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.item button:hover {
+    background: #a67c52;
+}
+
+.cart h2 {
+    color: #4b2e2e;
+}
+
+.cart ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cart li {
+    padding: 5px 0;
+}
+
+.total {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #4b2e2e;
+    color: white;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.pay-btn:hover {
+    background: #3a2222;
+}
+
+/* Scanner Popup */
+.scanner {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+}
+
+.scanner-content {
+    background: white;
+    width: 300px;
+    padding: 20px;
+    text-align: center;
+    margin: 15% auto;
+    border-radius: 10px;
+}
+
+.thankyou {
+    display: none;
+    text-align: center;
+    padding: 50px;
+    font-size: 24px;
+    color: #4b2e2e;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADING -->
+<header>
+    <h1>cafebyRIA</h1>
+    <p>Welcome ☕</p>
+</header>
+
+<div class="container" id="app">
+
+<div class="menu">
+
+<!-- COFFEE -->
+<div class="category">
+<h2>Coffee</h2>
+<div class="item"><span>Cappuccino ₹199</span><button onclick="addItem('Cappuccino',199)">Add</button></div>
+<div class="item"><span>Nappachino ₹149</span><button onclick="addItem('Nappachino',149)">Add</button></div>
+<div class="item"><span>Filter Coffee ₹49</span><button onclick="addItem('Filter Coffee',49)">Add</button></div>
+<div class="item"><span>Cold Coffee ₹79</span><button onclick="addItem('Cold Coffee',79)">Add</button></div>
+<div class="item"><span>Mocha ₹199</span><button onclick="addItem('Mocha',199)">Add</button></div>
+<div class="item"><span>Iced Latte ₹99</span><button onclick="addItem('Iced Latte',99)">Add</button></div>
+<div class="item"><span>Espresso ₹199</span><button onclick="addItem('Espresso',199)">Add</button></div>
+<div class="item"><span>Frappechino ₹199</span><button onclick="addItem('Frappechino',199)">Add</button></div>
+</div>
+
+<!-- SANDWICH -->
+<div class="category">
+<h2>Sandwich</h2>
+<div class="item"><span>Veggie Sandwich ₹149</span><button onclick="addItem('Veggie Sandwich',149)">Add</button></div>
+<div class="item"><span>Chicken Teriyaki ₹199</span><button onclick="addItem('Chicken Teriyaki',199)">Add</button></div>
+<div class="item"><span>Grilled Cheese ₹79</span><button onclick="addItem('Grilled Cheese',79)">Add</button></div>
+<div class="item"><span>Extra Loaded Mixed ₹179</span><button onclick="addItem('Extra Loaded Mixed',179)">Add</button></div>
+<div class="item"><span>Cheesy Veg ₹179</span><button onclick="addItem('Cheesy Veg',179)">Add</button></div>
+</div>
+
+<!-- PASTRY -->
+<div class="category">
+<h2>Pastries (₹79 each)</h2>
+<div class="item"><span>Chocolate</span><button onclick="addItem('Chocolate Pastry',79)">Add</button></div>
+<div class="item"><span>Vanilla</span><button onclick="addItem('Vanilla Pastry',79)">Add</button></div>
+<div class="item"><span>Red Velvet</span><button onclick="addItem('Red Velvet Pastry',79)">Add</button></div>
+<div class="item"><span>Coffee</span><button onclick="addItem('Coffee Pastry',79)">Add</button></div>
+<div class="item"><span>Rasmalai</span><button onclick="addItem('Rasmalai Pastry',79)">Add</button></div>
+<div class="item"><span>Dark Forest</span><button onclick="addItem('Dark Forest Pastry',79)">Add</button></div>
+<div class="item"><span>Hazelnut</span><button onclick="addItem('Hazelnut Pastry',79)">Add</button></div>
+<div class="item"><span>Butterscotch</span><button onclick="addItem('Butterscotch Pastry',79)">Add</button></div>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>Your Order</h2>
+<ul id="cartItems"></ul>
+<div class="total">Total: ₹<span id="total">0</span></div>
+<button class="pay-btn" onclick="proceedPayment()">Proceed to Payment</button>
+</div>
+
+</div>
+
+<!-- SCANNER -->
+<div class="scanner" id="scanner">
+<div class="scanner-content">
+<h2>Scan to Pay</h2>
+<p>[ QR Scanner Simulated ]</p>
+<button onclick="finishOrder()">Payment Done</button>
+</div>
+</div>
+
+<div class="thankyou" id="thankyou">
+<h1>Thank You ☕</h1>
+<p>Visit Again!</p>
+</div>
+
+<script>
+let total = 0;
+let count = 0;
+
+function addItem(name, price) {
+    if (count >= 15) {
+        alert("Maximum 15 items allowed!");
+        return;
+    }
+    count++;
+    total += price;
+    document.getElementById("total").innerText = total;
+
+    let li = document.createElement("li");
+    li.innerText = name + " - ₹" + price;
+    document.getElementById("cartItems").appendChild(li);
+}
+
+function proceedPayment() {
+    if (total === 0) {
+        alert("Please add items first!");
+        return;
+    }
+    document.getElementById("scanner").style.display = "block";
+}
+
+function finishOrder() {
+    document.getElementById("scanner").style.display = "none";
+    document.getElementById("app").style.display = "none";
+    document.getElementById("thankyou").style.display = "block";
+}
+</script>
+
+</body>
+</html>
